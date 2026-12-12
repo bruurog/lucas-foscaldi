@@ -36,8 +36,8 @@ export function Hero() {
       <div className="lf-hero__bg" aria-hidden="true">
         <picture>
           <source media="(max-width: 767px)" srcSet={fondo.movil} sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- props de getImageProps (patrón de Next para <picture>) */}
-          <img {...fondo.escritorio} className="lf-bn" />
+          {/* Props de getImageProps (patrón de Next para <picture>); la foto es decorativa. */}
+          <img {...fondo.escritorio} alt="" className="lf-bn" />
         </picture>
       </div>
       <div className="lf-hero__veil" aria-hidden="true" />
