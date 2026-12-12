@@ -14,9 +14,8 @@ export function Programa() {
     <section id={ANCLAS.programa} className="lf-section" aria-labelledby="programa-titulo">
       <div className="lf-wrap">
         <div className="lf-programa__head">
-          <p className="lf-label">{PROGRAMA.etiqueta}</p>
-          <h2 id="programa-titulo" className="lf-h2">
-            {PROGRAMA.titulo.antes} <span className="lf-it">{PROGRAMA.titulo.enfasis}</span>
+          <h2 id="programa-titulo" className="lf-h2 lf-programa__titulo">
+            <span>{PROGRAMA.titulo.antes}</span> <span className="lf-it">{PROGRAMA.titulo.enfasis}</span>
           </h2>
         </div>
 

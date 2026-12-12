@@ -76,13 +76,11 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="lf-hero__bajada lf-lead lf-in-fade" style={{ "--i": 4 } as React.CSSProperties}>
-          {HERO.bajada.antes} <strong>{HERO.bajada.destacado}</strong>
-        </p>
-
-        <div className="lf-hero__accion lf-in-fade" style={{ "--i": 5 } as React.CSSProperties} data-barra>
+        <div className="lf-hero__accion lf-in-fade" style={{ "--i": 4 } as React.CSSProperties} data-barra>
           <Cta />
-          <p className="lf-label">{CTA.nota}</p>
+          <p className="lf-label lf-hero__nota">
+            {CTA.nota.antes} <strong>{CTA.nota.destacado}</strong> {CTA.nota.despues}
+          </p>
           <Horarios variante="badges" />
         </div>
       </div>

@@ -65,7 +65,8 @@ export const META = {
 
 export const CTA = {
   texto: "Reservar mi lugar",
-  nota: "Acceso 100% gratuito · Clase en vivo",
+  /** "100% gratuito" va resaltado. */
+  nota: { antes: "Acceso", destacado: "100% gratuito", despues: "· Clase en vivo" },
 };
 
 export const HERO = {
@@ -77,10 +78,6 @@ export const HERO = {
     /** Dos líneas: "mensuales trabajando" / "con pocos clientes como". */
     medio: ["mensuales trabajando", "con pocos clientes como"],
     enfasis: "Director de Marca Personal",
-  },
-  bajada: {
-    antes: "Dejá de cobrar por las tareas que ejecutás y empezá a cobrar por",
-    destacado: "el impacto que le generás a un negocio.",
   },
 };
 
@@ -173,7 +170,6 @@ export const PAISES = [
 export type FotoCapitulo = "modelo" | "primerCliente" | "ingresos" | "habilidades" | "regalos";
 
 export const PROGRAMA = {
-  etiqueta: "Programa de la clase",
   titulo: { antes: "Todo lo que incluye", enfasis: "la masterclass" },
   capitulos: [
     {

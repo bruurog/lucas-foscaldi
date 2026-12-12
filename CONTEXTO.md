@@ -387,6 +387,28 @@ hasta el final (`AjusteFinal`).
 **Sin medir:** LCP, CLS e INP reales y el build de producción. Hay que correr
 `npm run check` en Windows y medir con Lighthouse en el preview.
 
+### Ajustes del hero, programa y cierre (2026-12-12, madrugada)
+
+- **Hero:** se quitó la bajada "Dejá de cobrar…" (la frase sigue en el
+  cierre). El hero mide una pantalla más lo que el video se monta sobre él
+  (`--lf-solapa`), así que el video ya no asoma en la primera pantalla en
+  ningún tamaño (verificado de 320×568 a 2560×1440). El bloque del CTA quedó
+  más abajo (más aire bajo el titular) y el contenido se centra en la pantalla
+  visible. En notebooks bajas (1366×625, 1536×730) el titular se limita
+  también por el alto (`vh`) para que el botón entre en la primera pantalla;
+  en celulares y monitores grandes no cambia.
+- **"100% gratuito"** resaltado en la nota del CTA del hero: papel, negrita y
+  subrayado fino.
+- **Cifra USD 10.000:** ahora sube de 9.000 a 10.000 en 3,2 s (antes de 0 en
+  1,8 s). Solo giran las últimas cifras y la forma del número casi no cambia.
+- **Programa:** sin la etiqueta "Programa de la clase". "TODO LO QUE INCLUYE"
+  a la izquierda y "la masterclass" a su derecha en la misma línea en
+  escritorio (el tamaño se ajusta al ancho con `cqi`); en celular y tablet el
+  manuscrito baja y se apoya a la derecha.
+- **Cierre:** mientras se descubre, el texto y el botón ya no pasan por encima
+  del pie (se recorta el área del cierre y el texto aparece recién desde el
+  40 % del recorrido). El fondo del pie sigue transparente.
+
 ## 11. Próximos pasos exactos
 
 1. Revisar la experiencia móvil en un celular real (iPhone y Android):
