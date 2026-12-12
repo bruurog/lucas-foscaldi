@@ -280,6 +280,17 @@ Ver la sección "Resultados de QA" (se completa al final de la fase 5).
 - Grano con menos densidad: un tercio de los píxeles con punto, contra todos
   antes. También tiene menos opacidad.
 
+### Cierre y pie simplificados (2026-12-12)
+
+- Del cierre se quitaron la etiqueta "Masterclass gratuita · En vivo", la nota
+  "Acceso 100% gratuito · Clase en vivo" y los horarios. Quedan la frase y el
+  CTA.
+- Del pie se quitaron los enlaces "Privacidad | Cookies", a pedido. Las rutas
+  `/privacidad` y `/cookies` siguen existiendo. Si se activa el banner de
+  cookies o algún mercado lo exige, conviene volver a enlazarlas (ver
+  PENDIENTES-CLIENTE.md, punto 6). El pie ahora tiene marca y ©, en una fila
+  desde 480 px y apiladas y centradas en celulares.
+
 ## 11. Próximos pasos exactos
 
 1. Completar el QA visual (11 anchos) con `npm run dev` y corregir lo que surja.

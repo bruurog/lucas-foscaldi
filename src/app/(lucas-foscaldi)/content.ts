@@ -328,7 +328,6 @@ export const ALUMNOS = {
 };
 
 export const CIERRE = {
-  etiqueta: "Masterclass gratuita · En vivo",
   /** Mensaje central de la oferta publicada. */
   frase: {
     antes: "Dejá de cobrar por las tareas que ejecutás",
@@ -340,8 +339,6 @@ export const CIERRE = {
 export const PIE = {
   nombre: "Lucas Foscaldi",
   copyright: "© 2026. Todos los derechos reservados.",
-  privacidad: "Privacidad",
-  cookies: "Cookies",
 };
 
 export const BARRA = {

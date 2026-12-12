@@ -1,9 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { site } from "@/lib/site";
-import { CIERRE, CTA, PIE } from "../content";
+import { CIERRE, PIE } from "../content";
 import { Cta } from "../_components/Cta";
-import { Horarios } from "../_components/Horarios";
 import { AjusteFinal } from "../_components/AjusteFinal";
 import { Grano } from "../_components/Grano";
 import dubai from "../_assets/viaje-12.webp";
@@ -29,18 +26,11 @@ export function Final() {
 
       <section className="lf-final__cierre" aria-labelledby="cierre-titulo">
         <div className="lf-wrap lf-final__contenido">
-          <p className="lf-label !text-[var(--lf-paper)]">
-            <span className="lf-live">{CIERRE.etiqueta}</span>
-          </p>
-          <h2 id="cierre-titulo" className="lf-cierre__frase mt-5">
+          <h2 id="cierre-titulo" className="lf-cierre__frase">
             {CIERRE.frase.antes} <span className="lf-it">{CIERRE.frase.enfasis}</span>
           </h2>
-          <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8 md:flex-row-reverse md:justify-start">
+          <div className="mt-8">
             <Cta />
-            <div className="grid gap-2 md:justify-items-end">
-              <p className="lf-label">{CTA.nota}</p>
-              <Horarios className="!justify-start" />
-            </div>
           </div>
         </div>
       </section>
@@ -48,11 +38,6 @@ export function Final() {
       <footer className="lf-pie">
         <div className="lf-wrap lf-pie__fila">
           <p className="lf-wordmark lf-pie__marca">{PIE.nombre}</p>
-          <nav className="lf-pie__legales" aria-label="Legales">
-            <Link href={site.legal.privacyPath}>{PIE.privacidad}</Link>
-            <span aria-hidden="true">|</span>
-            <Link href={site.legal.cookiesPath}>{PIE.cookies}</Link>
-          </nav>
           <p className="lf-pie__copy">{PIE.copyright}</p>
         </div>
       </footer>
