@@ -65,7 +65,6 @@ export function AlumnosVitrina() {
             </li>
           ))}
         </ul>
-        <p className="lf-body mt-6 !text-[0.8125rem] !text-[var(--lf-mist-2)]">{ALUMNOS.aviso}</p>
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ import { Lucas } from "./_sections/Lucas";
 import { Alumnos } from "./_sections/Alumnos";
 import { Final } from "./_sections/Final";
 import { BarraFija } from "./_components/BarraFija";
+import { Grano } from "./_components/Grano";
 
 /*
   Masterclass gratuita de Lucas Foscaldi. Un objetivo: reservar el lugar.
@@ -33,6 +34,7 @@ export default function LandingPage() {
   return (
     <>
       <main className="lf-contenido">
+        <Grano />
         <Hero />
         <Registro />
         <Programa />

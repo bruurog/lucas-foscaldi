@@ -82,9 +82,10 @@ se ven blandas.
 ## 5. 🟠 Aprobación de los testimonios y del aviso de resultados
 
 - **Qué se necesita:** confirmar que los 5 alumnos aprobaron el uso de su
-  nombre, imagen y cifras. Aprobar también el aviso que agregamos debajo:
-  "Son resultados individuales: no son típicos ni están garantizados, y
-  dependen de cada persona."
+  nombre, imagen y cifras. Decidir también si hace falta un aviso de
+  resultados no típicos. Se quitó de la página (2026-12-12) porque no está en
+  la referencia; si el asesor legal o la cuenta publicitaria lo exige, se
+  vuelve a poner en una línea, en la sección de alumnos.
 - **Sección:** Alumnos.
 - **Por qué:** las cifras de ingresos en anuncios pagos requieren contexto
   (políticas de Meta sobre promesas de ingresos).

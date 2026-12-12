@@ -66,37 +66,264 @@
     }
   }
 
-  /* Grano: textura de puntos muy sutil por encima de toda la página (como el
-     grano de una foto analógica). Es una capa fija, sin eventos, con ruido
-     SVG claro + oscuro para que se note igual sobre negro y sobre papel. Se
-     mueve a saltos lentos (transform, compuesto en GPU); con reduced-motion
-     queda quieta. */
-  .lp-lucas-foscaldi::after {
-    content: "";
-    position: fixed;
-    inset: -60%;
-    z-index: 70;
+  /* ───────────── Grano de película (capa de fondo) ─────────────
+     Ver _components/Grano.tsx. La causa de los cortes de la versión anterior:
+     (1) era una sola capa de 2,2 × 2,2 pantallas, POR ENCIMA de todo, con un
+     fondo SVG con feTurbulence que el navegador re-rasterizaba al mover la
+     capa (y en móvil descartaba y volvía a pintar teselas); (2) steps(6) se
+     aplicaba entre cada par de fotogramas clave y el 100 % repetía al 0 %, así
+     que cada vuelta tenía un fotograma duplicado = una pausa visible.
+     Ahora: PNG chicos, capa del tamaño de la pantalla, deriva lineal continua
+     que recorre un múltiplo exacto de la textura (el bucle no se nota) y la
+     capa vive DETRÁS del contenido de cada superficie. */
+  .lf-grano {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 -1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    clip-path: inset(0);
+  }
+
+  .lf-grano[data-visible="false"] .lf-grano__capa {
+    display: none;
+  }
+
+  .lf-grano__capa,
+  .lf-grano__capa::after {
+    position: fixed;
+    inset: -320px;
+    background-repeat: repeat;
+    background-size: 160px 160px;
+  }
+
+  .lf-grano__capa {
+    background-image: url("./_assets/grano-claro.png");
+    opacity: 0.2;
+  }
+
+  .lf-grano__capa::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("./_assets/grano-claro-b.png");
+    opacity: 0.7;
+  }
+
+  .lf-grano[data-variante="oscuro"] .lf-grano__capa {
+    background-image: url("./_assets/grano-oscuro.png");
     opacity: 0.16;
   }
 
+  .lf-grano[data-variante="oscuro"] .lf-grano__capa::after {
+    background-image: url("./_assets/grano-oscuro.png");
+    background-position: 80px 50px;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .lp-lucas-foscaldi::after {
-      animation: lf-grano 1.2s steps(6) infinite;
+    .lf-grano__capa {
       will-change: transform;
+      animation: lf-grano-a 24s linear infinite;
     }
 
-    @keyframes lf-grano {
-      0% { transform: translate(0, 0); }
-      17% { transform: translate(-3%, 2%); }
-      33% { transform: translate(2%, -4%); }
-      50% { transform: translate(-4%, -1%); }
-      67% { transform: translate(3%, 3%); }
-      83% { transform: translate(-1%, 4%); }
-      100% { transform: translate(0, 0); }
+    .lf-grano__capa::after {
+      will-change: transform;
+      animation: lf-grano-b 31s linear infinite;
+    }
+
+    /* Recorridos de múltiplos exactos de 160 px: el último cuadro es idéntico
+       al primero y el bucle es continuo. */
+    @keyframes lf-grano-a {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-160px, -320px, 0);
+      }
+    }
+
+    /* Relativa a la capa A: en pantalla se mueve en otra dirección y a otra
+       velocidad, y la interferencia entre las dos da el grano "vivo". */
+    @keyframes lf-grano-b {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(320px, 160px, 0);
+      }
+    }
+  }
+
+  /* En pantallas chicas, una sola textura. */
+  @media (max-width: 47.99rem) {
+    .lf-grano__capa::after {
+      display: none;
+    }
+
+    .lf-grano__capa {
+      opacity: 0.26;
+    }
+
+    .lf-grano[data-variante="oscuro"] .lf-grano__capa {
+      opacity: 0.2;
+    }
+  }
+
+  /* ───────────── Cifra animada del hero ───────────── */
+  /* Cifras proporcionales (con tnum, Helvetica le da al punto el ancho de un
+     dígito y queda "10 . 000"). El ancho lo fija el fantasma y el número se
+     apoya a la izquierda (pegado a "USD"): el titular no se mueve. */
+  .lf-cifra {
+    display: inline-grid;
+    font-variant-numeric: proportional-nums lining-nums;
+  }
+
+  .lf-cifra__fantasma,
+  .lf-cifra__vivo {
+    grid-area: 1 / 1;
+  }
+
+  .lf-cifra__fantasma {
+    visibility: hidden;
+  }
+
+  .lf-cifra__vivo {
+    justify-self: start;
+    opacity: 0;
+    animation: lf-cifra-ve 0.01s 1.6s forwards;
+  }
+
+  .lf-cifra[data-listo="true"] .lf-cifra__vivo {
+    opacity: 1;
+    animation: none;
+  }
+
+  @keyframes lf-cifra-ve {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .lf-cifra__vivo {
+      opacity: 1;
+      animation: none;
+    }
+  }
+
+  /* ───────────── Indicador de sonido del VSL ─────────────
+     Reemplaza al aviso rojo de Panda ("Pulse aquí para activar el sonido").
+     Todo el video es el área táctil; la placa va centrada y abajo. */
+  .lf-sonido {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: clamp(1rem, 4%, 2rem);
+    cursor: pointer;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.5), transparent 45%);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lf-sonido__placa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.55rem 1.25rem 0.55rem 0.55rem;
+    border-radius: 999px;
+    background: rgb(9 9 9 / 0.72);
+    box-shadow: 0 0 0 1px rgb(242 238 232 / 0.18), 0 18px 40px -16px rgb(0 0 0 / 0.8);
+    color: var(--lf-paper);
+    transition:
+      transform 0.5s var(--lf-ease),
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .lf-sonido__icono {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--lf-paper);
+    color: var(--lf-ink);
+  }
+
+  .lf-sonido__icono svg {
+    width: 1.35rem;
+    overflow: visible;
+  }
+
+  .lf-sonido__texto {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .lf-sonido:hover .lf-sonido__placa {
+    transform: translateY(-2px);
+    background: rgb(9 9 9 / 0.85);
+    box-shadow: 0 0 0 1px rgb(242 238 232 / 0.32), 0 22px 44px -16px rgb(0 0 0 / 0.85);
+  }
+
+  .lf-sonido:active .lf-sonido__placa {
+    transform: scale(0.97);
+  }
+
+  .lf-sonido:focus-visible {
+    outline: none;
+  }
+
+  .lf-sonido:focus-visible .lf-sonido__placa {
+    outline: 2px solid var(--lf-paper);
+    outline-offset: 3px;
+  }
+
+  /* Las ondas del parlante "aparecen" en secuencia: indica qué va a pasar
+     al tocar, sin parpadeos ni colores de alerta. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lf-sonido__placa {
+      animation: lf-sonido-entra 0.7s var(--lf-ease) both;
+    }
+
+    .lf-sonido__onda {
+      animation: lf-onda 1.8s ease-in-out infinite;
+    }
+
+    .lf-sonido__onda--2 {
+      animation-delay: 0.25s;
+    }
+
+    @keyframes lf-sonido-entra {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @keyframes lf-onda {
+      0%,
+      15% {
+        opacity: 0;
+      }
+      45%,
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (max-width: 22.5rem) {
+    .lf-sonido__texto {
+      letter-spacing: 0.1em;
+      font-size: 0.6875rem;
     }
   }
 
@@ -1297,6 +1524,8 @@
   /* ───────────── 6. Lucas ───────────── */
 
   .lf-lucas {
+    position: relative;
+    isolation: isolate;
     background: var(--lf-paper);
     color: var(--lf-ink);
     margin-top: var(--lf-section);
@@ -1844,12 +2073,71 @@
     }
   }
 
-  /* ───────────── Pie ───────────── */
+  /* ───────────── Pie ─────────────
+     Móvil: marca a la izquierda y legales a la derecha en la primera fila;
+     © centrado debajo. Desde tablet: todo en una fila, como antes. */
 
   .lf-pie {
-    padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    padding-block: 1.1rem calc(1.1rem + env(safe-area-inset-bottom));
     font-size: 0.75rem;
     color: var(--lf-mist-2);
+  }
+
+  .lf-pie__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .lf-pie__marca {
+    color: var(--lf-paper);
+    white-space: nowrap;
+  }
+
+  .lf-pie__legales {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .lf-pie__legales span {
+    color: var(--lf-line-strong);
+  }
+
+  .lf-pie__copy {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 0.6875rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 22.5rem) {
+    .lf-pie .lf-wordmark {
+      letter-spacing: 0.22em;
+    }
+
+    .lf-pie__legales {
+      gap: 0.45rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .lf-pie__fila {
+      flex-wrap: nowrap;
+      gap: 1.5rem;
+    }
+
+    .lf-pie__legales {
+      margin-left: auto;
+    }
+
+    .lf-pie__copy {
+      flex-basis: auto;
+      font-size: 0.75rem;
+    }
   }
 
   .lf-pie a {

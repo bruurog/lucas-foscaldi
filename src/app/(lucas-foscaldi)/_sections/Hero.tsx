@@ -2,6 +2,8 @@ import Image from "next/image";
 import { CTA, EVENTO, HERO } from "../content";
 import { Cta } from "../_components/Cta";
 import { Horarios } from "../_components/Horarios";
+import { CifraContador } from "../_components/CifraContador";
+import { Grano } from "../_components/Grano";
 import escena from "../_assets/escena-estudio.webp";
 
 /*
@@ -19,6 +21,7 @@ export function Hero() {
         <Image src={escena} alt="" fill sizes="100vw" quality={85} className="lf-bn" fetchPriority="high" loading="eager" />
       </div>
       <div className="lf-hero__veil" aria-hidden="true" />
+      <Grano />
 
       <div className="lf-wrap">
         <div className="lf-hero__top">
@@ -45,7 +48,7 @@ export function Hero() {
           {" "}
           <span className="lf-titular__cifra lf-in" style={{ "--i": 1 } as React.CSSProperties}>
             <span className="lf-titular__usd">USD</span>{" "}
-            <span>{t.cifra.replace(/^USD\s*/, "")}</span>
+            <CifraContador valor={Number(t.cifra.replace(/\D/g, ""))} />
           </span>
           {" "}
           <span className="lf-titular__linea lf-titular__linea--doble lf-in" style={{ "--i": 2 } as React.CSSProperties}>

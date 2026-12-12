@@ -1,28 +1,131 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { VIDEO } from "../content";
 
 /*
-  VSL de la masterclass (PandaVideo) con fachada: hasta que el visitante toca
-  "play" solo se descarga la miniatura (sin el reproductor de terceros), lo que
-  cuida el LCP en móvil. Al tocar, se monta el reproductor de Panda con sus
-  controles (pausa, línea de tiempo, volumen) y arranca con sonido porque hubo
-  un gesto del visitante. Nunca hay autoplay con sonido forzado.
+  VSL de la masterclass (PandaVideo) con fachada.
+
+  1. Hasta que el visitante toca "play" solo se descarga la miniatura (sin el
+     reproductor de terceros): cuida el LCP en móvil.
+  2. Al tocar, se monta el reproductor con `autoplay` + `smartAutoplay`:
+     Panda intenta reproducir CON sonido (hubo un gesto del visitante).
+  3. Si el navegador bloquea el audio (pasa sobre todo en iOS), Panda mostraría
+     su aviso rojo "Pulse aquí para activar el sonido". Ese aviso está apagado
+     (`mutedIndicatorIcon=false`) y en su lugar se muestra el indicador propio
+     de la landing (.lf-sonido), que con la API de Panda (`isMuted`,
+     `setVolume`, `setCurrentTime`) activa el sonido y vuelve el video al
+     inicio, como hacía el aviso original.
+
+  La API de Panda (api.v2.js) se carga recién al tocar play, una sola vez. Si no
+  carga, el reproductor funciona igual con sus propios controles (incluido el
+  volumen); solo falta el indicador propio.
 */
+
+type PandaPlayerInstancia = {
+  isMuted: () => boolean;
+  setVolume: (v: number) => void;
+  setCurrentTime: (s: number) => void;
+  play: () => void;
+};
+
+type PandaWindow = Window & {
+  PandaPlayer?: new (id: string, opciones: { onReady?: () => void }) => PandaPlayerInstancia;
+  pandascripttag?: Array<() => void>;
+};
+
+const API_PANDA = "https://player.pandavideo.com.br/api.v2.js";
+
+function cargarApiPanda() {
+  if (document.querySelector(`script[src="${API_PANDA}"]`)) return;
+  const s = document.createElement("script");
+  s.src = API_PANDA;
+  s.async = true;
+  document.head.appendChild(s);
+}
+
 export function VideoVsl() {
   const [activo, setActivo] = useState(false);
+  const [silenciado, setSilenciado] = useState(false);
+  const playerRef = useRef<PandaPlayerInstancia | null>(null);
+  const idIframe = `panda-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+
+  useEffect(() => {
+    if (!activo) return;
+    const w = window as PandaWindow;
+    let cancelado = false;
+    const timers: number[] = [];
+
+    w.pandascripttag = w.pandascripttag || [];
+    w.pandascripttag.push(() => {
+      if (cancelado || !w.PandaPlayer) return;
+      const player = new w.PandaPlayer(idIframe, {
+        onReady() {
+          playerRef.current = player;
+          /* smartAutoplay necesita un momento para probar con sonido. */
+          for (const ms of [700, 1800]) {
+            timers.push(
+              window.setTimeout(() => {
+                try {
+                  if (!cancelado && player.isMuted()) setSilenciado(true);
+                } catch {
+                  /* API no disponible: quedan los controles de Panda */
+                }
+              }, ms),
+            );
+          }
+        },
+      });
+    });
+    cargarApiPanda();
+
+    return () => {
+      cancelado = true;
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [activo, idIframe]);
+
+  function activarSonido() {
+    const player = playerRef.current;
+    try {
+      player?.setCurrentTime(0);
+      player?.setVolume(1);
+      player?.play();
+    } catch {
+      /* sin API: el visitante usa el control de volumen de Panda */
+    }
+    setSilenciado(false);
+  }
+
+  const src = `${VIDEO.embed}&autoplay=true&smartAutoplay=true&mutedIndicatorIcon=false`;
 
   return (
     <div className="lf-video">
       {activo ? (
-        <iframe
-          src={`${VIDEO.embed}&autoplay=true`}
-          title={VIDEO.titulo}
-          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
+        <>
+          <iframe
+            id={idIframe}
+            src={src}
+            title={VIDEO.titulo}
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+          {silenciado ? (
+            <button type="button" className="lf-sonido" onClick={activarSonido}>
+              <span className="lf-sonido__placa">
+                <span className="lf-sonido__icono" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" stroke="none" />
+                    <path className="lf-sonido__onda lf-sonido__onda--1" d="M15.2 9.6a3.4 3.4 0 0 1 0 4.8" />
+                    <path className="lf-sonido__onda lf-sonido__onda--2" d="M17.7 7.2a6.8 6.8 0 0 1 0 9.6" />
+                  </svg>
+                </span>
+                <span className="lf-sonido__texto">{VIDEO.sonido}</span>
+              </span>
+            </button>
+          ) : null}
+        </>
       ) : (
         <button type="button" className="lf-video__fachada" onClick={() => setActivo(true)}>
           <Image

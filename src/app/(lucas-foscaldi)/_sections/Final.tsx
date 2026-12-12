@@ -5,6 +5,7 @@ import { CIERRE, CTA, PIE } from "../content";
 import { Cta } from "../_components/Cta";
 import { Horarios } from "../_components/Horarios";
 import { AjusteFinal } from "../_components/AjusteFinal";
+import { Grano } from "../_components/Grano";
 import dubai from "../_assets/viaje-12.webp";
 
 /*
@@ -24,6 +25,7 @@ export function Final() {
       <div className="lf-final__foto" aria-hidden="true">
         <Image src={dubai} alt="" fill sizes="100vw" quality={85} className="lf-bn" />
       </div>
+      <Grano />
 
       <section className="lf-final__cierre" aria-labelledby="cierre-titulo">
         <div className="lf-wrap lf-final__contenido">
@@ -44,13 +46,14 @@ export function Final() {
       </section>
 
       <footer className="lf-pie">
-        <div className="lf-wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <p className="lf-wordmark !text-[var(--lf-paper)]">{PIE.nombre}</p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <div className="lf-wrap lf-pie__fila">
+          <p className="lf-wordmark lf-pie__marca">{PIE.nombre}</p>
+          <nav className="lf-pie__legales" aria-label="Legales">
             <Link href={site.legal.privacyPath}>{PIE.privacidad}</Link>
+            <span aria-hidden="true">|</span>
             <Link href={site.legal.cookiesPath}>{PIE.cookies}</Link>
-            <p>{PIE.copyright}</p>
-          </div>
+          </nav>
+          <p className="lf-pie__copy">{PIE.copyright}</p>
         </div>
       </footer>
       <AjusteFinal />

@@ -90,6 +90,8 @@ export const VIDEO = {
   titulo: "Video de presentación de la masterclass",
   etiqueta: "Mirá el video",
   play: "Reproducir el video de presentación",
+  /** Indicador propio cuando el navegador arranca el video sin sonido. */
+  sonido: "Tocá para activar el sonido",
 };
 
 export const REGISTRO = {
@@ -283,8 +285,6 @@ export const LUCAS = {
 export const ALUMNOS = {
   etiqueta: "Alumnos de Lucas",
   titulo: { antes: "Casos", enfasis: "reales" },
-  aviso:
-    "Testimonios de alumnos de Lucas. Son resultados individuales: no son típicos ni están garantizados, y dependen de cada persona.",
   reproducir: "Reproducir el testimonio de",
   verCaso: "Ver el caso de",
   casos: [
@@ -337,7 +337,7 @@ export const CIERRE = {
 
 export const PIE = {
   nombre: "Lucas Foscaldi",
-  copyright: "© 2026 · Todos los derechos reservados",
+  copyright: "© 2026. Todos los derechos reservados.",
   privacidad: "Privacidad",
   cookies: "Cookies",
 };

@@ -195,6 +195,78 @@ Ver la sección "Resultados de QA" (se completa al final de la fase 5).
 - La foto de Lucas solo queda fija (sticky) con "Leer más" abierto. Se quitó
   la animación de zoom ligada al scroll.
 
+### Refinamientos finales y microinteracciones (2026-12-12)
+
+**1. Cifra animada "USD 10.000"** (`_components/CifraContador.tsx`)
+- Sube de 0 a 10.000 en 1,8 s con desaceleración (ease-out exponencial). Empieza
+  250 ms después de la carga, junto con la entrada del titular, y corre una sola
+  vez por visita.
+- El texto se escribe directo en el nodo con requestAnimationFrame, sin
+  re-renders de React. Formato con punto de miles siempre (1.000–9.999
+  también).
+- Sin saltos: un fantasma invisible con "10.000" reserva el ancho, y el número
+  animado queda pegado a "USD". Se usan cifras proporcionales: con `tnum`,
+  Helvetica le daba al punto el ancho de un dígito ("10 . 000").
+- El número está oculto hasta que JS toma el control, así nunca se ve
+  "10.000 → 0" al hidratar. Si la hidratación tarda más de 1,5 s, o no hay JS,
+  el CSS lo muestra a los 1,6 s con el valor final. Con reduced-motion se ve el
+  valor final de entrada.
+- Medido: ancho del titular constante (801 px a 1440) durante toda la
+  animación.
+
+**2. "Pulse aquí para activar el sonido"**
+- Es el aviso del reproductor de Panda, dentro de su iframe: no se le puede
+  cambiar el estilo desde la landing.
+- Solución: embed con `autoplay=true&smartAutoplay=true&mutedIndicatorIcon=false`
+  (parámetros documentados por Panda). Con el gesto del visitante, Panda
+  reproduce CON sonido. Si el navegador lo bloquea (iOS), el aviso rojo queda
+  apagado y aparece el indicador propio `.lf-sonido`: una placa negra con
+  parlante en un círculo de papel, ondas que aparecen en secuencia y el texto
+  "Tocá para activar el sonido". Todo el video es el área táctil.
+- Al tocar, la API de Panda (api.v2.js, cargada recién al dar play) hace
+  `setCurrentTime(0)` + `setVolume(1)` + `play()`. Es lo mismo que hacía el
+  aviso original: arranca desde el principio con sonido.
+- Verificado en Chrome: reproduce con sonido (`isMuted() = false`, volumen 1)
+  y no aparece el aviso rojo. El indicador propio se revisó visualmente. Falta
+  probar en un iPhone real el caso en que el audio se bloquea.
+
+**3. Copy precautorio**
+- Se quitó el aviso "Testimonios de alumnos de Lucas. Son resultados
+  individuales…", que no está en foscaldi.com/clase.
+- No se encontró otro texto defensivo agregado. Se mantienen los que vienen de
+  la página publicada: "Al registrarte aceptás que te contactemos por email y
+  WhatsApp" y "Sin costo · Cupos limitados. El acceso te llega por email".
+- Divulgación de ingresos: la referencia no tiene ninguna y no hay una
+  obligación legal identificada para este mercado. Queda como recomendación
+  para el cliente (PENDIENTES-CLIENTE.md, punto 5), no en la página.
+
+**4. Grano de película** (`_components/Grano.tsx` + `.lf-grano` en el CSS)
+- Por qué se cortaba la versión anterior:
+  - era una capa de 2,2 × 2,2 pantallas por encima de todo, con un fondo SVG
+    `feTurbulence` que el navegador re-rasterizaba al moverse (y en móvil
+    descartaba y volvía a pintar teselas);
+  - `steps(6)` se aplicaba entre cada par de fotogramas clave, y el 100 %
+    repetía al 0 %: un fotograma duplicado en cada vuelta, es decir, una pausa.
+- Ahora:
+  - dos PNG de 160 px (6 KB cada uno) en una capa `position: fixed` del tamaño
+    de la pantalla, recortada a su superficie con `clip-path: inset(0)`;
+  - deriva lineal continua de 24 s y 31 s en direcciones distintas, que recorre
+    múltiplos exactos de 160 px (el bucle no se nota), solo con `transform`;
+  - en móvil, una sola textura; con reduced-motion, quieta;
+  - un IntersectionObserver apaga la capa de las superficies fuera de pantalla
+    (`display: none`), sin estado de React.
+- Capas: el grano va en z-index −1 DENTRO de cada superficie (hero, contenido
+  oscuro, página de Lucas en variante oscura, bloque final). El texto, el
+  formulario, los botones, las fotos y los videos quedan por encima y limpios.
+- Medido a 1280 px: 180 frames seguidos con 6,9 ms de promedio (144 Hz), sin
+  frames largos, y solo 2 animaciones de grano activas a la vez.
+
+**5. Pie en móvil**
+- Primera fila: LUCAS FOSCALDI a la izquierda, "Privacidad | Cookies" a la
+  derecha. Segunda fila: "© 2026. Todos los derechos reservados." centrado.
+- Desde 768 px, una sola fila como antes.
+- Verificado a 320 px: sin desborde, 83 px de alto. En escritorio, 54 px.
+
 ## 11. Próximos pasos exactos
 
 1. Completar el QA visual (11 anchos) con `npm run dev` y corregir lo que surja.
