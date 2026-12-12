@@ -1992,11 +1992,32 @@
     border-bottom: 1px solid var(--lf-line);
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.3s;
+    position: relative;
+    isolation: isolate;
   }
 
-  .lf-caso:hover {
-    background: rgb(242 238 232 / 0.03);
+  /* Al pasar el mouse: una franja gris más ancha que la fila, que se
+     difumina en las puntas. */
+  .lf-caso::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2.5rem;
+    z-index: -1;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(242 238 232 / 0.07) 18%,
+      rgb(242 238 232 / 0.07) 82%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+
+  .lf-caso:hover::before,
+  .lf-caso:focus-visible::before {
+    opacity: 1;
   }
 
   .lf-caso__n {
