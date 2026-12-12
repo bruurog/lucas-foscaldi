@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ALUMNOS } from "../content";
 
 /*
@@ -16,6 +16,14 @@ import { ALUMNOS } from "../content";
 export function AlumnosVitrina() {
   const [activo, setActivo] = useState(0);
   const caso = ALUMNOS.casos[activo];
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  /* En celular esta vitrina está oculta (se usa AlumnosGaleria): el video
+     arranca con preload="none" y solo pide metadatos si está en pantalla. */
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v && v.offsetParent !== null) v.preload = "metadata";
+  }, [caso.video]);
 
   return (
     <div className="lf-alumnos__grid">
@@ -23,10 +31,11 @@ export function AlumnosVitrina() {
         <div className="lf-reproductor">
           <video
             key={caso.video}
+            ref={videoRef}
             src={`${caso.video}#t=1`}
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             aria-label={`${ALUMNOS.reproducir} ${caso.nombre}`}
           />
         </div>

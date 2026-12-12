@@ -10,6 +10,10 @@ import { useEffect } from "react";
   quedaría tapada para siempre. Por eso se mide el contenido real y, si no
   entra, se marca data-encaja="false" y el bloque vuelve al flujo normal (sin
   efecto, pero completo). Se recalcula al cambiar el tamaño de la pantalla.
+
+  Teclado: como el bloque está "en pantalla" aunque lo tape el contenido, el
+  navegador no desplaza la página al enfocar su botón. Si el foco entra al
+  bloque y todavía no se descubrió, se baja hasta el final para que se vea.
 */
 export function AjusteFinal() {
   useEffect(() => {
@@ -29,14 +33,21 @@ export function AjusteFinal() {
       final.dataset.encaja = String(necesario <= window.innerHeight);
     };
 
+    const alEnfocar = () => {
+      const fin = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < fin - 2) window.scrollTo({ top: fin });
+    };
+
     medir();
     const observer = new ResizeObserver(medir);
     observer.observe(contenido);
     observer.observe(pie);
     window.addEventListener("resize", medir);
+    final.addEventListener("focusin", alEnfocar);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", medir);
+      final.removeEventListener("focusin", alEnfocar);
     };
   }, []);
 

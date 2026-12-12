@@ -1,6 +1,7 @@
 import { ANCLAS, PROGRAMA } from "../content";
 import { Cta } from "../_components/Cta";
 import { ProgramaLista } from "../_components/ProgramaLista";
+import { ProgramaCarrusel } from "../_components/ProgramaCarrusel";
 import modelo from "../_assets/capitulo-modelo.webp";
 import primerCliente from "../_assets/capitulo-primer-cliente.webp";
 import ingresos from "../_assets/capitulo-ingresos.webp";
@@ -19,9 +20,14 @@ export function Programa() {
           </h2>
         </div>
 
-        <ProgramaLista fotos={{ modelo, primerCliente, ingresos, habilidades, regalos }} />
+        <div className="lf-solo-escritorio">
+          <ProgramaLista fotos={{ modelo, primerCliente, ingresos, habilidades, regalos }} />
+        </div>
+        <div className="lf-solo-movil">
+          <ProgramaCarrusel fotos={{ modelo, primerCliente, ingresos, habilidades, regalos }} />
+        </div>
 
-        <div className="mt-14 flex justify-center lg:justify-end">
+        <div className="mt-10 flex justify-center lg:mt-14 lg:justify-end" data-barra="movil">
           <Cta />
         </div>
       </div>

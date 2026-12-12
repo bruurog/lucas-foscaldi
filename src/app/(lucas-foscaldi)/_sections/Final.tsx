@@ -20,7 +20,9 @@ export function Final() {
   return (
     <div className="lf-final">
       <div className="lf-final__foto" aria-hidden="true">
-        <Image src={dubai} alt="" fill sizes="100vw" quality={85} className="lf-bn" />
+        {/* Queda "visible" desde el inicio (está fija detrás del contenido), así que el
+            navegador la pide enseguida: prioridad baja para no competir con el hero. */}
+        <Image src={dubai} alt="" fill sizes="100vw" quality={85} fetchPriority="low" className="lf-bn" />
       </div>
       <Grano />
 

@@ -1,5 +1,6 @@
 import { ALUMNOS, ANCLAS } from "../content";
 import { AlumnosVitrina } from "../_components/AlumnosVitrina";
+import { AlumnosGaleria } from "../_components/AlumnosGaleria";
 import { Cta } from "../_components/Cta";
 
 /* 6 · Testimonios en video de alumnos de Lucas (contenido de la landing publicada). */
@@ -16,9 +17,14 @@ export function Alumnos() {
           </div>
         </div>
 
-        <AlumnosVitrina />
+        <div className="lf-solo-escritorio">
+          <AlumnosVitrina />
+        </div>
+        <div className="lf-solo-movil">
+          <AlumnosGaleria />
+        </div>
 
-        <div className="mt-16 flex justify-center">
+        <div className="mt-12 flex justify-center sm:mt-16" data-barra="movil">
           <Cta />
         </div>
       </div>

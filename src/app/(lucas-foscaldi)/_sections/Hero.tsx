@@ -1,10 +1,11 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { CTA, EVENTO, HERO } from "../content";
 import { Cta } from "../_components/Cta";
 import { Horarios } from "../_components/Horarios";
 import { CifraContador } from "../_components/CifraContador";
 import { Grano } from "../_components/Grano";
 import escena from "../_assets/escena-estudio.webp";
+import escenaMovil from "../_assets/capitulo-regalos.webp";
 
 /*
   1 · Hero. La promesa es el elemento dominante: "USD 10.000" funciona como
@@ -12,13 +13,32 @@ import escena from "../_assets/escena-estudio.webp";
   trabajando a la izquierda, caminando a la derecha) en blanco y negro.
 
   El titular es texto real (LCP rápido); la foto de fondo es decorativa.
+
+  Cambio de encuadre (AGENTS.md, regla 4): en celular el centro de la escena
+  horizontal es negro, así que se usa una foto vertical real (Lucas de noche,
+  de espaldas, trabajando frente a la ciudad). <picture> + getImageProps: el
+  navegador descarga UNA sola de las dos.
 */
+
+function fondoHero() {
+  const comun = { alt: "", fill: true, quality: 85, fetchPriority: "high" as const, loading: "eager" as const };
+  const {
+    props: { srcSet: movil },
+  } = getImageProps({ ...comun, src: escenaMovil, sizes: "100vw" });
+  const { props: escritorio } = getImageProps({ ...comun, src: escena, sizes: "100vw" });
+  return { movil, escritorio };
+}
 export function Hero() {
   const t = HERO.titulo;
+  const fondo = fondoHero();
   return (
-    <section className="lf-hero" data-barra aria-label="Presentación de la masterclass">
+    <section className="lf-hero" aria-label="Presentación de la masterclass">
       <div className="lf-hero__bg" aria-hidden="true">
-        <Image src={escena} alt="" fill sizes="100vw" quality={85} className="lf-bn" fetchPriority="high" loading="eager" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={fondo.movil} sizes="100vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- props de getImageProps (patrón de Next para <picture>) */}
+          <img {...fondo.escritorio} className="lf-bn" />
+        </picture>
       </div>
       <div className="lf-hero__veil" aria-hidden="true" />
       <Grano />
@@ -60,7 +80,7 @@ export function Hero() {
           {HERO.bajada.antes} <strong>{HERO.bajada.destacado}</strong>
         </p>
 
-        <div className="lf-hero__accion lf-in-fade" style={{ "--i": 5 } as React.CSSProperties}>
+        <div className="lf-hero__accion lf-in-fade" style={{ "--i": 5 } as React.CSSProperties} data-barra>
           <Cta />
           <p className="lf-label">{CTA.nota}</p>
           <Horarios variante="badges" />

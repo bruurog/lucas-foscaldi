@@ -13,7 +13,7 @@ import { VideoVsl } from "../_components/VideoVsl";
 export function Registro() {
   return (
     <section aria-label="Video de presentación y registro">
-      <div className="lf-wrap lf-video-zona">
+      <div className="lf-wrap lf-video-zona" data-barra>
         <VideoVsl />
       </div>
 

@@ -101,8 +101,10 @@ formulario, a un scroll del hero.
 - Fuentes en `fonts.ts` (`next/font`), aplicadas solo en el layout de la
   landing.
 - Componentes cliente: `VideoVsl`, `RegistroForm`, `Contador`,
-  `ProgramaLista`, `AlumnosVitrina` y `BarraFija`. El resto son Server
-  Components.
+  `CifraContador`, `ProgramaLista`, `AlumnosVitrina`, `BarraFija`,
+  `LeerMas`, `Grano`, `AjusteFinal` y, para celular, `ProgramaCarrusel`,
+  `AlumnosGaleria`, `RevelarFoto` y `CarruselControles` (con el hook
+  `useCarrusel`). El resto son Server Components.
 - Imágenes con `next/image` e imports estáticos de `_assets/*.webp`. La
   miniatura del VSL es remota (`remotePatterns` de Panda en `next.config.ts`).
   Calidades permitidas: `[75, 85]`.
@@ -147,7 +149,11 @@ hay IDs cargados en local y no se enviaron registros reales). Ver
   que la línea más larga entra entera desde 320 px.
 - En móvil, el formulario aparece antes que la ficha del evento, y el VSL
   justo después del CTA del hero.
-- Programa: en móvil no hay sticky; cada capítulo lleva su foto (16:10).
+- Programa: en celular y tablet (< 1024 px) es un índice de los 5 temas más
+  una fila de tarjetas que se deslizan (ver "Experiencia móvil premium").
+  En escritorio sigue el índice fotográfico sticky.
+- Alumnos: en celular y tablet, galería de un caso por vez; en escritorio,
+  la vitrina de siempre.
 - Tira: las alturas bajan en móvil y el contenido se puede tocar sin
   interferir con el scroll vertical.
 - Lucas: el nombre escala con `17.5vw`, el retrato va a todo el ancho y los
@@ -291,9 +297,100 @@ Ver la sección "Resultados de QA" (se completa al final de la fase 5).
   PENDIENTES-CLIENTE.md, punto 6). El pie ahora tiene marca y ©, en una fila
   desde 480 px y apiladas y centradas en celulares.
 
+### Experiencia móvil premium (2026-12-12)
+
+Objetivo: que en el celular la página no sea "el escritorio apilado", sino una
+secuencia pensada para el pulgar, con el formulario como punto de llegada. El
+escritorio no se rediseñó: cada cambio vive en media queries de celular o en
+componentes que solo se muestran por debajo de 1024 px (`.lf-solo-movil` /
+`.lf-solo-escritorio`).
+
+**Hero.** En celular la foto de fondo es otra (`capitulo-regalos`: Lucas en su
+escritorio de noche), porque el centro de la escena del estudio queda negro en
+vertical. Se resuelve con `getImageProps` + `<picture>` y
+`media="(max-width: 767px)"`: cada dispositivo descarga una sola foto. Al
+cargar, la foto se acerca de 1,12 a 1 (2,8 s; solo sin reduced-motion). La
+cifra animada USD 10.000 se mantiene. Los horarios quedan siempre en 2 + 2.
+
+**Del video al formulario.** Al salir de pantalla, el video se achica y se
+apaga (`animation-timeline: view()`, escala 0,9 y opacidad 0,25), así el
+formulario queda solo como protagonista. El formulario no tiene animaciones
+ni nada encima. El CTA del hero lleva a `#registro` con 24 px de aire.
+
+**Píldora flotante "Reservar mi lugar".** Abajo, centrada, con `safe-area`.
+Aparece cuando el CTA del hero salió de la pantalla. Se esconde mientras haya
+en pantalla: el CTA del hero, el video, el formulario, la galería de
+testimonios (para no tapar controles) o el botón propio de una sección
+(`data-barra="movil"`, solo < 1024 px, para no apilar dos botones iguales).
+Desde el final de "Casos reales" queda escondida: el cierre tiene su botón.
+
+**Programa.** Índice con los 5 temas a la vista (se entiende todo sin tocar
+nada); cada tema es un botón que lleva a su capítulo. Debajo, tarjetas
+editoriales con scroll-snap nativo: foto B/N 4:5, número grande en Helvetica,
+tema, título y texto aprobado. La siguiente tarjeta asoma por el borde. Pie
+con contador "01 / 05", barra de progreso y flechas de 44 px. La tarjeta de
+regalos usa foto 4:3 porque tiene el doble de texto: así las cinco miden
+parecido y no queda un hueco bajo las demás. Al deslizar, la tarjeta que sale
+se achica un poco (`view(inline)`, opcional).
+
+**Lucas.** El retrato pasa a todo el ancho y sube debajo del nombre:
+"Foscaldi" queda montado sobre la foto con `mix-blend-mode: difference`
+(se lee en blanco sobre la foto y en negro sobre el papel). La foto se revela
+una sola vez al entrar (recorte + escala; `RevelarFoto`), y se omite si ya
+estaba en pantalla al cargar o con reduced-motion. El "Leer más" no cambió.
+
+**Casos reales.** Galería de un caso por vez, con el siguiente asomando,
+contador, progreso y flechas. Sin autoplay. Al cambiar de caso o salir de
+pantalla, el video se pausa. Los videos no se descargan hasta acercarse: solo
+el activo y el siguiente piden metadatos (`preload`). Sobre el video,
+`touch-action: pan-y pinch-zoom` evita que un gesto sobre los controles mueva
+la galería.
+
+**Rendimiento.** Animaciones solo con `transform`, `opacity` y `clip-path`.
+El estado de los carruseles se escribe en el DOM (atributos y una variable
+CSS) desde un `requestAnimationFrame`, sin re-renderizar React al deslizar.
+Imágenes con `loading="lazy"` salvo la del hero; la foto del cierre lleva
+`fetchPriority="low"` porque está fija detrás del contenido y el navegador la
+considera visible desde el inicio. Ojo al medir en local: al recargar, Chrome
+saca de su caché en memoria todas las fotos ya vistas y parece que el lazy
+loading no funciona. Con caché vacía, a 390 px solo bajan la foto del hero, la
+miniatura del video y la del cierre.
+
+**Accesibilidad.** Pistas con `tabIndex=0` (se recorren con las flechas del
+teclado) y `aria-label`; botones del índice con `aria-current`; flechas de 44
+px con nombre accesible ("Capítulo: siguiente"). El contador y la barra son
+decorativos (`aria-hidden`): cada caso se anuncia como "2 de 5: nombre" y cada
+capítulo tiene su título.
+Si el foco de teclado entra al cierre antes de descubrirlo, la página baja
+hasta el final (`AjusteFinal`).
+
+**QA hecho (dev server, navegador de escritorio emulando el ancho):**
+
+- 320×568, 360×740, 375×667, 390×844, 393×852, 414×896, 430×932 y 480×854:
+  sin desborde horizontal, CTA del hero dentro de la primera pantalla en
+  todos, horarios en 2 + 2, nombre de Lucas sin cortes, cierre completo
+  (a 320×568 también).
+- 768×1024 (tablet): carruseles de celular con tarjetas más anchas, hero de
+  escritorio. 1440×900: componentes y efectos de escritorio sin cambios.
+- Carrusel del programa: índice → capítulo 3, flechas hasta el 5, contador y
+  progreso correctos, sin desborde.
+- Galería: al pasar al caso 2 se pausa el 1; `preload` en activo + siguiente.
+- Formulario: errores en los 3 campos y foco en el primero; paso 2 con foco en
+  la facturación; `/api/leads` recibe teléfono normalizado
+  (`+5491123456789`), `revenue_range`, `revenue_floor`, `calificado` y
+  `page`. En local responde error porque no hay webhook configurado (a
+  propósito): se muestra el aviso y se conservan los datos. No se envió
+  ningún registro a GHL.
+- Interactuar con carruseles, galería, "Leer más" y videos no genera ninguna
+  llamada de red ni evento. Los UTM se guardan (`ls-attribution-v1`).
+
+**Sin medir:** LCP, CLS e INP reales y el build de producción. Hay que correr
+`npm run check` en Windows y medir con Lighthouse en el preview.
+
 ## 11. Próximos pasos exactos
 
-1. Completar el QA visual (11 anchos) con `npm run dev` y corregir lo que surja.
+1. Revisar la experiencia móvil en un celular real (iPhone y Android):
+   deslizar las tarjetas, la galería y los videos, y la píldora flotante.
 2. `npm run check` y `npm run smoke` en la máquina Windows. El entorno de
    Claude no puede compilar: los binarios nativos de `node_modules` son de
    Windows y no hay acceso a npm.

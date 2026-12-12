@@ -77,6 +77,8 @@ se ven blandas.
 - **Por qué:** hoy son archivos `.mov` alojados en GHL. Chrome los reproduce,
   pero en algunos navegadores y equipos un `.mov` puede no reproducirse o
   tardar en cargar. Sin portada, el primer fotograma sale del propio archivo.
+  En celular, la galería pide los metadatos del video activo y del siguiente
+  para mostrar ese fotograma: con portadas, eso deja de hacer falta.
 - **Bloquea:** no (funcionan como en la página publicada).
 
 ## 5. 🟠 Aprobación de los testimonios y del aviso de resultados

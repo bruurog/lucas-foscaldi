@@ -2233,37 +2233,59 @@
     color: var(--lf-paper);
   }
 
-  /* ───────────── Barra fija ───────────── */
+  /* ───────────── CTA flotante ─────────────
+     Celular y tablet: una píldora discreta abajo, centrada, sobre el área
+     segura (no una franja que tape la pantalla). Escritorio: barra fina
+     arriba. Se esconde mientras se ve el CTA del hero, el video, el
+     formulario, la galería de testimonios o el cierre (ver BarraFija). */
 
   .lf-barra {
     position: fixed;
     z-index: 40;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 0.75rem var(--lf-gutter) calc(0.75rem + env(safe-area-inset-bottom));
-    background: rgb(9 9 9 / 0.94);
-    border-top: 1px solid var(--lf-line);
-    transform: translateY(110%);
-    transition: transform 0.5s var(--lf-ease);
+    left: 50%;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom));
+    transform: translate(-50%, calc(100% + 1.5rem));
+    opacity: 0;
+    transition:
+      transform 0.55s var(--lf-ease),
+      opacity 0.35s;
   }
 
   .lf-barra[data-visible="true"] {
-    transform: none;
+    transform: translate(-50%, 0);
+    opacity: 1;
   }
 
   .lf-barra__texto {
     display: none;
   }
 
+  @media (max-width: 63.99rem) {
+    .lf-barra .lf-cta {
+      width: min(calc(100vw - 2.5rem), 20rem);
+      min-height: 3.25rem;
+      border-radius: 999px;
+      box-shadow:
+        0 0 0 1px rgb(9 9 9 / 0.4),
+        0 18px 40px -12px rgb(0 0 0 / 0.85);
+    }
+  }
+
   @media (min-width: 64rem) {
     .lf-barra {
+      left: 0;
+      right: 0;
       top: 0;
       bottom: auto;
-      padding-block: 0.7rem;
-      border-top: 0;
+      padding: 0.7rem var(--lf-gutter);
+      background: rgb(9 9 9 / 0.94);
       border-bottom: 1px solid var(--lf-line);
       transform: translateY(-110%);
+      opacity: 1;
+    }
+
+    .lf-barra[data-visible="true"] {
+      transform: none;
     }
 
     .lf-barra__texto {
@@ -2278,4 +2300,429 @@
 
   /* ───────────── Aparición genérica (Reveal del núcleo) ─────────────
      Se usa poco: en bloques de texto secundarios, nunca en el hero. */
+
+  /* ═════════════════════════════════════════════════════════════════════
+     DIRECCIÓN DE ARTE MÓVIL (2026-12-12)
+     Ver CONTEXTO.md, "Experiencia móvil". El escritorio no cambia: todo lo de
+     abajo está dentro de media queries de celular/tablet, salvo las clases de
+     visibilidad y los carruseles (que solo existen en < 1024 px).
+     ═════════════════════════════════════════════════════════════════════ */
+
+  .lf-solo-movil {
+    display: block;
+  }
+
+  .lf-solo-escritorio {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .lf-solo-movil {
+      display: none;
+    }
+
+    .lf-solo-escritorio {
+      display: block;
+    }
+  }
+
+  /* ── Hero: encuadre propio en celular ──
+     El centro de la escena del estudio es negro: en un celular el hero quedaba
+     como texto sobre negro. En celular se usa una foto vertical (Lucas de
+     noche, de espaldas, frente a la ciudad; <picture> en Hero.tsx), con un
+     velo que deja ver la escena y protege el texto. Arranca un poco más cerca
+     y se aleja despacio al cargar (solo transform). */
+  @media (max-width: 47.99rem) {
+    .lf-hero__bg img {
+      object-position: 50% 62%;
+    }
+
+    /* Arriba oscuro (marca + titular), al medio se deja ver Lucas en su
+       escritorio, abajo se funde con el negro del video. */
+    .lf-hero__veil {
+      background:
+        linear-gradient(to bottom, rgb(9 9 9 / 0.86) 0%, rgb(9 9 9 / 0.62) 26%, rgb(9 9 9 / 0.5) 46%, rgb(9 9 9 / 0.74) 66%, rgb(9 9 9 / 0.94) 84%, var(--lf-ink) 100%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .lf-hero__bg img {
+        animation: lf-hero-acerca 2.8s var(--lf-ease) both;
+      }
+
+      @keyframes lf-hero-acerca {
+        from {
+          transform: scale(1.12);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+    }
+  }
+
+  /* ── Video → formulario ──
+     En celular, cuando el formulario sube, el video retrocede (se achica y
+     se apaga) y le cede el primer plano. Solo se anima el video: el
+     formulario nunca se mueve (no interfiere con el teclado). */
+  @supports (animation-timeline: view()) {
+    @media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+      .lf-video-zona {
+        animation: lf-video-cede linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 90%;
+      }
+
+      @keyframes lf-video-cede {
+        to {
+          transform: scale(0.9);
+          opacity: 0.25;
+        }
+      }
+    }
+  }
+
+  /* ── Carruseles (programa y alumnos) ── */
+  .lf-carrusel__pista {
+    position: relative;
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--lf-gutter);
+    padding-inline: var(--lf-gutter);
+    margin-inline: calc(var(--lf-gutter) * -1);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lf-carrusel__pista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lf-carrusel__pista:focus-visible {
+    outline: 1px solid var(--lf-line-strong);
+    outline-offset: 6px;
+  }
+
+  .lf-carrusel__pista > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* Espacio al final para que la última tarjeta pueda alinearse. */
+  .lf-carrusel__pista::after {
+    content: "";
+    flex: 0 0 1px;
+  }
+
+  .lf-carrusel__pie {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .lf-carrusel__contador {
+    font-family: var(--lf-num);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--lf-mist);
+    font-variant-numeric: tabular-nums;
+    min-width: 4.2em;
+  }
+
+  .lf-carrusel__barra {
+    flex: 1;
+    height: 1px;
+    background: var(--lf-line);
+    overflow: hidden;
+  }
+
+  .lf-carrusel__barra i {
+    display: block;
+    height: 100%;
+    background: var(--lf-paper);
+    transform-origin: left;
+    transform: scaleX(calc(0.2 + var(--lf-progreso, 0) * 0.8));
+    transition: transform 0.12s linear;
+  }
+
+  .lf-carrusel__flechas {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .lf-carrusel__flecha {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--lf-line-strong);
+    color: var(--lf-paper);
+    transition:
+      background-color 0.3s,
+      transform 0.3s var(--lf-ease);
+  }
+
+  .lf-carrusel__flecha svg {
+    width: 1rem;
+  }
+
+  .lf-carrusel__flecha:active {
+    transform: scale(0.94);
+    background: rgb(242 238 232 / 0.08);
+  }
+
+  /* Tarjetas que entran o salen del carrusel: un poco más chicas y apagadas.
+     La activa (alineada a la izquierda) queda entera. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lf-carrusel__pista > [data-carrusel-item] {
+        animation: lf-carrusel-foco linear both;
+        animation-timeline: view(inline);
+      }
+
+      @keyframes lf-carrusel-foco {
+        0% {
+          opacity: 0.4;
+          transform: scale(0.92);
+        }
+        40%,
+        62% {
+          opacity: 1;
+          transform: none;
+        }
+        100% {
+          opacity: 0.4;
+          transform: scale(0.92);
+        }
+      }
+    }
+  }
+
+  /* ── Programa en celular: índice + capítulos ── */
+  .lf-pmov__indice {
+    display: grid;
+    border-top: 1px solid var(--lf-line);
+    margin-bottom: 1.75rem;
+  }
+
+  .lf-pmov__tema {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    min-height: 2.9rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--lf-line);
+    text-align: left;
+    font-family: var(--lf-serif);
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.15;
+    color: var(--lf-mist);
+    transition: color 0.35s;
+  }
+
+  .lf-pmov__tema-n {
+    font-family: var(--lf-num);
+    font-size: 0.75rem;
+    color: var(--lf-mist-2);
+    min-width: 1.5rem;
+    transform: translateY(-0.1em);
+  }
+
+  .lf-pmov__tema[data-activo="true"] {
+    color: var(--lf-paper);
+  }
+
+  .lf-pmov__tema[data-activo="true"] .lf-pmov__tema-n {
+    color: var(--lf-paper);
+  }
+
+  .lf-pmov__cap {
+    width: min(82%, 26rem);
+  }
+
+  .lf-pmov__foto {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--lf-char);
+  }
+
+  .lf-pmov__foto img {
+    object-fit: cover;
+  }
+
+  /* La tarjeta de regalos tiene el doble de texto: su foto es apaisada para que
+     las cinco midan parecido y no quede un hueco vacío bajo las demás. */
+  .lf-pmov__cap--regalo .lf-pmov__foto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lf-pmov__cap--regalo .lf-pmov__foto img {
+    object-position: 50% 40%;
+  }
+
+  .lf-pmov__foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(9 9 9 / 0.8), transparent 42%);
+  }
+
+  .lf-pmov__num {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.4rem;
+    z-index: 1;
+    font-family: var(--lf-num);
+    font-size: clamp(4.5rem, 22vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: var(--lf-paper);
+  }
+
+  .lf-pmov__texto {
+    padding-top: 1.1rem;
+  }
+
+  /* ── Alumnos en celular: galería ── */
+  .lf-amov__caso {
+    width: min(86%, 30rem);
+  }
+
+  .lf-amov__video {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--lf-line-strong);
+  }
+
+  .lf-amov__video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* El gesto horizontal sobre el video no cambia de caso. */
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .lf-amov__texto {
+    padding-top: 1.1rem;
+  }
+
+  .lf-amov__nombre {
+    font-family: var(--lf-serif);
+    font-weight: 500;
+    font-size: 1.6rem;
+    line-height: 1.05;
+  }
+
+  .lf-amov__resultado {
+    margin-top: 0.85rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--lf-line-strong);
+    font-family: var(--lf-serif);
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--lf-paper);
+    text-wrap: pretty;
+  }
+
+  /* ── Lucas en celular: el nombre enmarca la foto ──
+     LUCAS arriba; la foto va a sangre (de borde a borde) y sube hasta
+     quedar debajo de "Foscaldi", que la cruza con mix-blend-mode: difference
+     (negro sobre el papel, claro sobre la foto). */
+  @media (max-width: 63.99rem) {
+    .lf-lucas__grid {
+      margin-top: calc(min(17.5vw, 17rem) * -0.42);
+      gap: 2rem;
+    }
+
+    .lf-lucas__foto {
+      margin-inline: calc(var(--lf-gutter) * -1);
+    }
+
+    .lf-lucas .lf-retrato {
+      aspect-ratio: 4 / 5;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .lf-lucas .lf-retrato img {
+      object-position: 50% 35%;
+    }
+
+    .lf-nombre .lf-it {
+      position: relative;
+      z-index: 2;
+      color: var(--lf-paper);
+      mix-blend-mode: difference;
+      padding-right: 0.04em;
+    }
+
+    .lf-lucas__entrada {
+      font-size: clamp(1.45rem, 6vw, 1.9rem);
+    }
+
+    /* Revelado único al entrar (RevelarFoto). */
+    .lf-revelar[data-estado="esperando"] {
+      clip-path: inset(14% 10% 14% 10%);
+    }
+
+    .lf-revelar[data-estado="esperando"] img {
+      transform: scale(1.12);
+    }
+
+    .lf-revelar[data-estado="visto"] {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 1.3s var(--lf-ease);
+    }
+
+    .lf-revelar[data-estado="visto"] img {
+      transform: scale(1);
+      transition: transform 1.6s var(--lf-ease);
+    }
+  }
+
+  /* ── Ritmo vertical en celular: menos aire muerto entre secciones ── */
+  @media (max-width: 47.99rem) {
+    .lp-lucas-foscaldi {
+      --lf-section: 4.75rem;
+    }
+
+    .lf-programa__head {
+      margin-bottom: 2rem;
+    }
+
+    /* Horarios del hero siempre en 2 + 2: en algunos anchos entraban 3 y el
+       cuarto quedaba solo en una fila. El ::before es un salto de línea. */
+    .lf-hero .lf-badges {
+      row-gap: 0;
+    }
+
+    .lf-hero .lf-badges::before {
+      content: "";
+      order: 1;
+      flex-basis: 100%;
+      height: 0;
+    }
+
+    .lf-hero .lf-badge {
+      margin-block: 0.275rem;
+    }
+
+    .lf-hero .lf-badge:nth-child(n + 3) {
+      order: 2;
+    }
+  }
 }
