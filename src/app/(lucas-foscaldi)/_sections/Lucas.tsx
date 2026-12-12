@@ -20,7 +20,6 @@ export function Lucas() {
     <section id={ANCLAS.lucas} className="lf-lucas lf-section" aria-labelledby="lucas-titulo">
       <Grano variante="oscuro" />
       <div className="lf-wrap">
-        <p className="lf-label lf-label--ink">{LUCAS.etiqueta}</p>
         <h2 id="lucas-titulo" className="lf-nombre">
           <span>{LUCAS.nombre.antes}</span>
           <span className="lf-it">{LUCAS.nombre.enfasis}</span>

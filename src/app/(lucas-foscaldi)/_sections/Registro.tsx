@@ -20,8 +20,7 @@ export function Registro() {
       <div className="lf-wrap lf-registro">
         <div className="lf-registro__grid">
           <div className="order-2 lg:order-1">
-            <p className="lf-label">{REGISTRO.etiqueta}</p>
-            <h2 className="lf-h2 mt-4">
+            <h2 className="lf-h2">
               {REGISTRO.lateralTitulo.antes} <span className="lf-it">{REGISTRO.lateralTitulo.enfasis}</span>
             </h2>
 
@@ -36,10 +35,7 @@ export function Registro() {
 
             <Contador className="mt-10" />
 
-            <div className="mt-8">
-              <p className="lf-label">{REGISTRO.horariosTitulo}</p>
-              <Horarios className="mt-3 !justify-start" />
-            </div>
+            <Horarios className="mt-8 !justify-start" />
           </div>
 
           <div id={ANCLAS.registro} className="order-1 lg:order-2 scroll-mt-6 lg:scroll-mt-24" data-barra>

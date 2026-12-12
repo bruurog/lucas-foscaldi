@@ -94,7 +94,6 @@ export const VIDEO = {
 };
 
 export const REGISTRO = {
-  etiqueta: "Entrada gratuita",
   titulo: "¿A dónde te enviamos el acceso?",
   lateralTitulo: { antes: "Una clase.", enfasis: "En vivo." },
   ficha: [
@@ -103,9 +102,9 @@ export const REGISTRO = {
     { etiqueta: "Formato", valor: "Clase en vivo" },
     { etiqueta: "Acceso", valor: "100% gratuito · Te llega por email" },
   ],
-  contadorTitulo: "La clase empieza en",
+  /** Solo para lectores de pantalla (la cuenta regresiva no lleva título visible). */
+  contadorAria: "Cuenta regresiva para el comienzo de la clase",
   contadorUnidades: { d: "Días", h: "Horas", m: "Min", s: "Seg" },
-  horariosTitulo: "Horario en tu país",
   campos: {
     nombre: "Nombre",
     nombrePlaceholder: "Tu nombre",
@@ -246,7 +245,6 @@ export const TIRA = {
 };
 
 export const LUCAS = {
-  etiqueta: "Presentador de la clase",
   nombre: { antes: "Lucas", enfasis: "Foscaldi" },
   /** Entrada en una línea: lo esencial en pocos segundos. */
   entrada:

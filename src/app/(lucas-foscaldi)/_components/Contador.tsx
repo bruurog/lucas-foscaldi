@@ -50,14 +50,13 @@ export function Contador({ className }: { className?: string }) {
 
   return (
     <div className={className}>
-      <p className="lf-label">{REGISTRO.contadorTitulo}</p>
       <div
-        className={cn("lf-contador mt-3")}
+        className={cn("lf-contador")}
         role="timer"
         aria-label={
           valores
             ? `${valores.d} días, ${valores.h} horas y ${valores.m} minutos para el comienzo de la clase`
-            : REGISTRO.contadorTitulo
+            : REGISTRO.contadorAria
         }
       >
         {celdas.map((celda) => (

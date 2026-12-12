@@ -1081,7 +1081,7 @@
   }
 
   .lf-form__title {
-    margin-top: 0.6rem;
+    margin-top: 0;
     font-family: var(--lf-serif);
     font-weight: 500;
     font-size: clamp(1.75rem, 2.6vw, 2.15rem);
@@ -1687,7 +1687,7 @@
     font-size: clamp(4.25rem, 17.5vw, 17rem);
     line-height: 0.8;
     letter-spacing: -0.04em;
-    margin-top: 1.5rem;
+    margin-top: 0;
   }
 
   .lf-nombre span {

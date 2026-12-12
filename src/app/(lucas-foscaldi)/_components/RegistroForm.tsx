@@ -271,7 +271,6 @@ export function RegistroForm() {
   return (
     <form ref={formRef} className="lf-form" noValidate onSubmit={alEnviar} aria-describedby={ids.estado}>
       <div className="lf-form__head">
-        <p className="lf-label lf-label--ink">{REGISTRO.etiqueta}</p>
         <h2 className="lf-form__title">{REGISTRO.titulo}</h2>
       </div>
 
