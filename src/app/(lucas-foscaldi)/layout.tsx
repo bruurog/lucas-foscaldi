@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { display, sans } from "./fonts";
+import { digitos, display, numeros, sans, script } from "./fonts";
 import "./landing.css";
 
 /*
@@ -10,5 +10,18 @@ import "./landing.css";
   herede el canonical de la landing.
 */
 export default function LandingLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <div className={cn("lp-lucas-foscaldi min-h-svh", display.variable, sans.variable)}>{children}</div>;
+  return (
+    <div
+      className={cn(
+        "lp-lucas-foscaldi min-h-svh",
+        display.variable,
+        script.variable,
+        numeros.variable,
+        digitos.variable,
+        sans.variable,
+      )}
+    >
+      {children}
+    </div>
+  );
 }

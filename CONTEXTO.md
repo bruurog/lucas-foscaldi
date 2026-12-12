@@ -51,7 +51,16 @@ sofisticación. Referencia: revista de negocios premium, no curso online.
 - **Color:** monocromo. Negro profundo `#090909`, carbón `#1a1a1a`, papel
   cálido `#f2eee8`. El único color funcional es el punto rojo de "En vivo"
   (`#e0352b`).
-- **Tipografía:**
+- **Tipografía (actualizada el 2026-12-12):** Cormorant Garamond solo en
+  redonda y mayúsculas para los titulares. El énfasis manuscrito usa **Biro
+  Script Plus**, que reemplaza a la itálica de Cormorant. Todos los números
+  van en **Helvetica Now Display Regular**: las piezas numéricas (10.000,
+  contador, índices) y los dígitos dentro de la serif (`unicode-range` 0-9,
+  `size-adjust` 88 %). Las fuentes son archivos del cliente, recortadas a
+  Latin-1 en `_fonts/` (53 KB + 24 KB).
+- **Grano:** capa fija con ruido SVG claro y oscuro sobre toda la página
+  (opacidad 0,16). Se mueve a saltos lentos y queda quieta con reduced-motion.
+- **Tipografía (versión original):**
   - Cormorant Garamond (serif de la marca en la página publicada) para los
     titulares, en mayúsculas, con itálica solo para el énfasis.
   - Manrope para el texto, el formulario y las etiquetas (versalitas con
@@ -175,6 +184,16 @@ Ver la sección "Resultados de QA" (se completa al final de la fase 5).
   la barra tapando el pie.
 - Titular del hero en dos líneas fijas, responsive (verificado a 320, 375 y
   1280 px).
+
+### Ajustes del 2026-12-12, segunda tanda
+
+- Grano sutil sobre toda la página.
+- Tipografías del cliente: Biro Script Plus para el énfasis y Helvetica Now
+  Display para los números.
+- Cierre: el texto va a la derecha desde 768 px (el degradé oscuro pasa a
+  ese lado). En móvil sigue a todo el ancho.
+- La foto de Lucas solo queda fija (sticky) con "Leer más" abierto. Se quitó
+  la animación de zoom ligada al scroll.
 
 ## 11. Próximos pasos exactos
 

@@ -33,9 +33,9 @@ export function Final() {
           <h2 id="cierre-titulo" className="lf-cierre__frase mt-5">
             {CIERRE.frase.antes} <span className="lf-it">{CIERRE.frase.enfasis}</span>
           </h2>
-          <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8 md:flex-row-reverse md:justify-start">
             <Cta />
-            <div className="grid gap-2">
+            <div className="grid gap-2 md:justify-items-end">
               <p className="lf-label">{CTA.nota}</p>
               <Horarios className="!justify-start" />
             </div>

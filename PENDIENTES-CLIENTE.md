@@ -101,6 +101,17 @@ se ven blandas.
 - **Bloquea:** sí, si el banner de consentimiento queda activo o si se
   publica en un mercado que lo exige.
 
+## 6 bis. 🔴 Licencia web de las tipografías
+
+- **Qué se necesita:** confirmar que hay licencia **web** (webfont) para
+  Helvetica Now Display (Monotype) y Biro Script Plus (Typesenses). Las dos son
+  comerciales: una licencia de escritorio no cubre servirlas en un sitio.
+- **Sección:** toda la página (números y énfasis manuscrito).
+- **Por qué:** la landing las sirve como archivos `.woff` desde el propio
+  sitio.
+- **Bloquea:** sí, para publicar. Sin licencia, se vuelve a Cormorant (libre)
+  cambiando `fonts.ts`.
+
 ## 7. 🟢 Datos de la clase que no están publicados
 
 - **Plataforma de la clase en vivo** (Zoom, YouTube, otra). Hoy solo dice "el
