@@ -40,6 +40,8 @@ export const ANCLAS = {
 export const EVENTO = {
   fechaISO: "2026-12-15T19:00:00-03:00",
   fechaCorta: "Martes 15 de diciembre",
+  /** Versión corta para la barra superior en celulares. */
+  fechaMini: "15 dic",
   hora: "19 h ARG",
   modalidad: "En vivo",
   precio: "Masterclass gratuita",

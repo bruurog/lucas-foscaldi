@@ -267,6 +267,19 @@ Ver la sección "Resultados de QA" (se completa al final de la fase 5).
 - Desde 768 px, una sola fila como antes.
 - Verificado a 320 px: sin desborde, 83 px de alto. En escritorio, 54 px.
 
+### Ajustes del hero (2026-12-12, noche)
+
+- La fecha ("Martes 15 de diciembre") pasó a la barra superior, junto a "En
+  vivo". En celular dice "En vivo · 15 dic".
+- Se quitó del hero la línea "Martes 15 de diciembre · 19 h ARG · Masterclass
+  gratuita". Lo gratuito sigue en "Acceso 100% gratuito · Clase en vivo",
+  debajo del CTA. El contenido del hero subió (menos aire arriba).
+- Horarios del hero en fichas (`Horarios variante="badges"`): entrada
+  escalonada después del CTA y un brillo tenue que las recorre de a una cada
+  7 s. Con hover, suben 2 px. En el registro y en el cierre siguen como lista.
+- Grano con menos densidad: un tercio de los píxeles con punto, contra todos
+  antes. También tiene menos opacidad.
+
 ## 11. Próximos pasos exactos
 
 1. Completar el QA visual (11 anchos) con `npm run dev` y corregir lo que surja.

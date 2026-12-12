@@ -26,21 +26,17 @@ export function Hero() {
       <div className="lf-wrap">
         <div className="lf-hero__top">
           <p className="lf-wordmark">{HERO.marca}</p>
-          <p className="lf-label !text-[var(--lf-paper)] hidden sm:block">
-            <span className="lf-live">{EVENTO.modalidad}</span>
+          <p className="lf-hero__evento lf-label">
+            <span className="hidden sm:inline">{EVENTO.fechaCorta}</span>
+            <span className="lf-live !text-[var(--lf-paper)]">
+              {EVENTO.modalidad}
+              <span className="sm:hidden"> · {EVENTO.fechaMini}</span>
+            </span>
           </p>
         </div>
       </div>
 
       <div className="lf-wrap lf-hero__body">
-        <p className="lf-hero__meta lf-label lf-in-fade">
-          <span className="!text-[var(--lf-paper)]">
-            {EVENTO.fechaCorta} · {EVENTO.hora}
-          </span>
-          <span className="lf-live sm:hidden !text-[var(--lf-paper)]">{EVENTO.modalidad}</span>
-          <span>{EVENTO.precio}</span>
-        </p>
-
         <h1 className="lf-titular">
           <span className="lf-titular__linea lf-in" style={{ "--i": 0 } as React.CSSProperties}>
             {t.antes}
@@ -67,7 +63,7 @@ export function Hero() {
         <div className="lf-hero__accion lf-in-fade" style={{ "--i": 5 } as React.CSSProperties}>
           <Cta />
           <p className="lf-label">{CTA.nota}</p>
-          <Horarios />
+          <Horarios variante="badges" />
         </div>
       </div>
     </section>

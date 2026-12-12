@@ -32,10 +32,27 @@ export function horariosPorPais(): Grupo[] {
   return grupos;
 }
 
-export function Horarios({ className }: { className?: string }) {
+export function Horarios({ className, variante = "lista" }: { className?: string; variante?: "lista" | "badges" }) {
+  const grupos = horariosPorPais();
+  if (variante === "badges") {
+    /* Hero: cada horario en su propia ficha. Entran escalonadas y un brillo
+       muy suave las recorre de a una (ver .lf-badges en el CSS). */
+    return (
+      <ul className={cn("lf-badges", className)} aria-label="Horario de la clase por país">
+        {grupos.map((grupo, i) => (
+          <li key={grupo.hora} className="lf-badge" style={{ "--b": i } as React.CSSProperties}>
+            <abbr title={grupo.paises.map((p) => p.nombre).join(", ")} className="lf-badge__paises no-underline">
+              {grupo.paises.map((p) => p.codigo).join(" · ")}
+            </abbr>
+            <b className="lf-badge__hora">{grupo.hora} h</b>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul className={cn("lf-horarios", className)} aria-label="Horario de la clase por país">
-      {horariosPorPais().map((grupo) => (
+      {grupos.map((grupo) => (
         <li key={grupo.hora}>
           <abbr title={grupo.paises.map((p) => p.nombre).join(", ")} className="no-underline">
             {grupo.paises.map((p) => p.codigo).join(" · ")}
