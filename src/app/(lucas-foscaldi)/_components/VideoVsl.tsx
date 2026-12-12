@@ -98,7 +98,11 @@ export function VideoVsl() {
     setSilenciado(false);
   }
 
-  const src = `${VIDEO.embed}&autoplay=true&smartAutoplay=true&mutedIndicatorIcon=false`;
+  /* Controles: además de los de Panda, botón de retroceder 10 s y barra de
+     progreso real (para volver atrás mientras se mira). disableForward impide
+     adelantar con la barra, como en un VSL. */
+  const controles = "play-large,rewind,play,progress,current-time,mute,volume,settings,fullscreen";
+  const src = `${VIDEO.embed}&autoplay=true&smartAutoplay=true&mutedIndicatorIcon=false&controls=${controles}&alternativeProgress=false&disableForward=true`;
 
   return (
     <div className="lf-video">
