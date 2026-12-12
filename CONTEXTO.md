@@ -1,0 +1,188 @@
+# CONTEXTO — Landing de la masterclass de Lucas Foscaldi
+
+Documento vivo. Se actualiza después de cada fase. Si otra persona u otra
+cuenta de Claude continúa el proyecto, empieza por aquí (y por `AGENTS.md`).
+
+Última actualización: 2026-12-11, fases 1 a 3 (auditoría, dirección e
+implementación). QA en curso.
+
+---
+
+## 1. Propósito
+
+Landing de conversión para tráfico pago (Meta Ads: Instagram y Facebook) de
+la **masterclass gratuita y en vivo** de Lucas Foscaldi:
+
+> Cómo superar los USD 10.000 mensuales trabajando con pocos clientes como
+> Director de Marca Personal. Martes 15 de diciembre, 19 h (Argentina).
+
+Un objetivo: **reservar el lugar** (registro en 2 pasos).
+
+Es un proyecto independiente: no comparte identidad, componentes ni conceptos
+con ATV, Juan IA, Leverage ni otros proyectos de la agencia.
+
+## 2. Fuentes del copy (verdad única)
+
+| Fuente | Uso |
+| --- | --- |
+| https://foscaldi.com/clase/ (leída el 2026-12-11) | Promesa, bajada, programa (5 capítulos), biografía, 5 testimonios, textos del formulario, fecha y hora (`EVENT_DATE = 2026-12-15T19:00:00-03:00`) |
+| https://foscaldi.com/gracias | Detalle de los 2 regalos, pasos posteriores al registro, grupo de WhatsApp y calendario |
+| Captura `screencapture-foscaldi-clase-2026-12-11-23_29_59` | Composición y dirección visual de referencia |
+| Brief del 2026-12-11 (rediseño premium) | Requisitos de diseño, conversión, performance y QA |
+
+**Conflicto resuelto:** la beta local anterior (2026-11-20) era otra oferta:
+"CLASE", con solicitud de ingreso y formulario de aplicación. El brief y la
+página publicada definen la masterclass, así que la landing es de la
+masterclass. No se mezclaron las ofertas. La beta de CLASE completa (código,
+docs y README) quedó en `_respaldo/beta-clase-2026-11-20.tar.gz`.
+
+Todo el copy vive en `src/app/(lucas-foscaldi)/content.ts`. No se agregaron
+promesas, cifras ni testimonios. Lo único nuevo es el aviso de resultados no
+típicos en la sección de alumnos, que requiere aprobación (ver
+`PENDIENTES-CLIENTE.md`).
+
+## 3. Identidad de marca
+
+Formal, elegante, minimalista: autoridad, experiencia de negocio,
+sofisticación. Referencia: revista de negocios premium, no curso online.
+
+## 4. Dirección creativa: "Editorial nocturno"
+
+- **Color:** monocromo. Negro profundo `#090909`, carbón `#1a1a1a`, papel
+  cálido `#f2eee8`. El único color funcional es el punto rojo de "En vivo"
+  (`#e0352b`).
+- **Tipografía:**
+  - Cormorant Garamond (serif de la marca en la página publicada) para los
+    titulares, en mayúsculas, con itálica solo para el énfasis.
+  - Manrope para el texto, el formulario y las etiquetas (versalitas con
+    0,22 em de espaciado).
+  - Se retiraron Instrument Serif y Courier Prime de la beta de CLASE.
+- **Fotografía:** blanco y negro con contraste natural (`.lf-bn`) para todas
+  las fotos. El video (VSL y testimonios) queda en color: lo vivo, en color;
+  lo documental, en blanco y negro.
+- **Composición:** cada sección tiene su propia composición, sin repetir el
+  mismo fondo. Filetes finos de 1 px, esquinas de 2 a 3 px y sombras profundas
+  solo en el video y el formulario.
+- **Movimiento:** sutil, con propósito y sin librerías (CSS + 3
+  IntersectionObserver).
+
+## 5. Estructura final
+
+| # | Sección | Archivo | Composición | Movimiento |
+| --- | --- | --- | --- | --- |
+| 1 | Hero | `_sections/Hero.tsx` | Escena del estudio en B/N a pantalla completa, con viñeta central. El titular es arquitectónico: "USD" en versalita junto a "10.000" gigante en itálica. Debajo, la bajada, el CTA, la nota de acceso y la hora por país | Entrada del titular por líneas (~1 s). Paralaje del fondo ligado al scroll |
+| 2 | Video + registro | `_sections/Registro.tsx` | El VSL sube sobre el final del hero (continuación natural) y debajo va el formulario en papel. En escritorio, a la izquierda: ficha del evento, cuenta regresiva y horarios. En móvil, el formulario va primero | El video crece de 0,9 a 1 al entrar en pantalla |
+| 3 | Programa | `_sections/Programa.tsx` + `ProgramaLista.tsx` | Índice fotográfico: marco sticky con la foto y el número del capítulo activo, y la lista numerada de los 5 capítulos. El 05 muestra los 2 regalos como dos fichas. En móvil, cada capítulo lleva su foto | Fundido cruzado de fotos y resaltado del capítulo en el centro de la pantalla. Sin secuestro del scroll |
+| 4 | Tira | `_sections/Tira.tsx` | "4 años viajando por el mundo…": dos filas de fotos en sentidos opuestos | Marquesina lenta (70 y 85 s), con pausa al pasar el mouse. Con reduced-motion, una fila quieta y deslizable |
+| 5 | Lucas | `_sections/Lucas.tsx` + `LeerMas.tsx` | Página "de revista" en papel: nombre a todo el ancho ("LUCAS" / *Foscaldi*), con el retrato en B/N al lado del apellido. A la vista queda solo la entrada; los 4 hitos se abren con "Leer más" (mismo mecanismo que "Quién es Pilar Sousa": rejilla 0fr→1fr, `inert`, flecha que gira). En escritorio el retrato es sticky y acompaña la lectura al abrir la biografía. En móvil, foto arriba y texto debajo | El nombre se cierra desde los lados, el retrato se revela y el pliegue se abre animado |
+| 6 | Alumnos | `_sections/Alumnos.tsx` + `AlumnosVitrina.tsx` | Caso destacado (video y resultado en serif) con el índice de los 5 casos, que muestra nombre y cambio de rol. Lleva el aviso de resultados no típicos | Fundido al cambiar de caso. Sin autoplay |
+| 7 | Cierre + pie (fusionados) | `_sections/Final.tsx` + `AjusteFinal.tsx` | Un solo bloque: foto de Dubái en B/N, la frase central de la oferta, CTA, nota y horarios, con el pie (marca, privacidad, cookies, ©) en la base. Queda debajo de la landing (sticky, `bottom: 0`, detrás de `<main>`): al terminar "Casos reales" el contenido sube como una cortina y lo descubre. Si el contenido no entra en la pantalla, `AjusteFinal` lo devuelve al flujo normal | La foto se acerca y el texto sube mientras se descubre (línea de tiempo = salida de `<main>`, `timeline-scope`) |
+| — | Barra fija | `_components/BarraFija.tsx` | CTA abajo en móvil y arriba en escritorio. Se esconde en el hero, el formulario y el cierre | Deslizamiento |
+
+Todos los CTA ("Reservar mi lugar") llevan a `#registro`, que es la tarjeta del
+formulario, a un scroll del hero.
+
+## 6. Arquitectura técnica
+
+- Next.js 16.4.6 (App Router), React 19.2, Tailwind 4 y TypeScript. Sin
+  dependencias nuevas.
+- Landing en `src/app/(lucas-foscaldi)/`, que sirve `/` y `/gracias`.
+- Estilos en `landing.css`, bajo `.lp-lucas-foscaldi` y dentro de
+  `@layer components`.
+- Fuentes en `fonts.ts` (`next/font`), aplicadas solo en el layout de la
+  landing.
+- Componentes cliente: `VideoVsl`, `RegistroForm`, `Contador`,
+  `ProgramaLista`, `AlumnosVitrina` y `BarraFija`. El resto son Server
+  Components.
+- Imágenes con `next/image` e imports estáticos de `_assets/*.webp`. La
+  miniatura del VSL es remota (`remotePatterns` de Panda en `next.config.ts`).
+  Calidades permitidas: `[75, 85]`.
+
+### Cambios al núcleo (compatibles y documentados)
+
+| Archivo | Cambio |
+| --- | --- |
+| `src/lib/site.ts` | `requireConsent: false` (como la página publicada) y `passthroughAnswers`, que mantiene las claves que GHL ya mapea |
+| `src/lib/leads/server/webhook.ts` | Además de `answer_*`, envía con su clave original las respuestas listadas en `passthroughAnswers`. Nunca pisan claves del núcleo |
+| `src/lib/analytics.ts` | `trackLead` acepta `value` y `currency`. Nuevo `trackCustomEvent` (fbq `trackCustom` + dataLayer) |
+| `src/lib/leads/useLeadForm.ts` | `submit(fields, conversion)` con valor y eventos propios. `thanksPath` admite una URL absoluta (navega con recarga completa) |
+| `src/lib/tracking-config.ts`, `Tracking.tsx` y `ConsentGatedScripts.tsx` | Proveedor Atribu (`NEXT_PUBLIC_ATRIBU_KEY`) como marketing, con el parche de `sendBeacon` de la página publicada |
+| `src/content/ui.ts` | Mensajes de validación adaptados a la masterclass |
+| `next.config.ts` | `remotePatterns` (Panda) y `qualities: [75, 85]` |
+| `.env.example` / `.env.local` | `NEXT_PUBLIC_ATRIBU_KEY` (vacía) |
+
+## 7. Integraciones existentes (preservadas)
+
+| Integración | En la página publicada | En la landing nueva |
+| --- | --- | --- |
+| Registro | `fetch` del navegador directo al webhook de GHL; redirección a `/gracias` a los 1,5 s aunque el envío no haya terminado | `useLeadForm` → `/api/leads` (validación en el servidor) → webhook de GHL (`LEADS_WEBHOOK_URL`). Éxito solo con confirmación de entrega |
+| Campos | name, email, phone, revenue_range, revenue_floor, calificado, page, utm_*, fbclid, fbp, fbc, referrer, event_id | Las mismas claves en el primer nivel del payload, más las del núcleo |
+| Teléfono | Normalización a internacional (+549…, 0 y 15, código escrito a mano) | Misma lógica (`telefonoCompleto`), más la corrección de República Dominicana con número completo |
+| Calificación | Facturación ≥ USD 1.500 → `calificado: "si"` y evento `LeadCalificado` | Igual |
+| Meta Pixel | `Lead` (value = piso de facturación, USD) y `trackCustom LeadCalificado` (eventID + "-cal") | Igual, disparados después de confirmar la entrega. También van a dataLayer (`generate_lead`, `LeadCalificado`) |
+| Atribu | Tracker con `ATRIBU_INTERCEPT_FBQ` y parche de beacon | Igual, vía `NEXT_PUBLIC_ATRIBU_KEY`, con consentimiento |
+| Página de gracias | https://foscaldi.com/gracias | La misma (`LANDING.thanksPath`). También quedó una `/gracias` local con lo esencial |
+| VSL | PandaVideo `49ad7f0d-…`, autoplay silenciado con aviso "Pulse aquí" | Mismo video, con fachada: la miniatura carga primero y el reproductor de Panda se monta al tocar play (sonido por gesto del visitante) |
+| Contador | `EVENT_DATE` | Mismo dato. Desaparece al empezar la clase |
+| Honeypot | `website` | `website` → `hp` del núcleo |
+
+**Sin verificar en producción:** la entrega real a GHL, el Pixel y Atribu (no
+hay IDs cargados en local y no se enviaron registros reales). Ver
+`PENDIENTES-CLIENTE.md`.
+
+## 8. Decisiones de responsive
+
+- Mobile-first. El hero ocupa como máximo `100svh`; la cifra escala con `vw`
+  y topes. "mensuales trabajando / con pocos clientes como" van en dos líneas
+  fijas: el tamaño de esas líneas se limita a `(100vw − 2 × margen) / 14`, así
+  que la línea más larga entra entera desde 320 px.
+- En móvil, el formulario aparece antes que la ficha del evento, y el VSL
+  justo después del CTA del hero.
+- Programa: en móvil no hay sticky; cada capítulo lleva su foto (16:10).
+- Tira: las alturas bajan en móvil y el contenido se puede tocar sin
+  interferir con el scroll vertical.
+- Lucas: el nombre escala con `17.5vw`, el retrato va a todo el ancho y los
+  hitos pasan a una columna.
+- Barra fija: abajo en móvil (con `safe-area`) y arriba en escritorio.
+- Campos con 16 px o más (sin zoom en iOS), `inputMode` y `autoComplete`
+  correctos, y el selector de país nativo.
+
+## 9. Movimiento y accesibilidad
+
+- Todo el movimiento depende de `prefers-reduced-motion: no-preference`. Lo
+  ligado al scroll está además dentro de `@supports (animation-timeline:
+  view())`: sin soporte, el contenido se ve en su estado final.
+- Sin secuestro del scroll, sin pantallas de carga y sin contenido oculto por
+  JavaScript.
+- Un `<h1>`. Cada campo con `<label>`. Errores con `aria-invalid` y
+  `aria-describedby`. Paso anunciado con `aria-live` y foco gestionado al
+  cambiar de paso.
+
+## 10. Pruebas
+
+Ver la sección "Resultados de QA" (se completa al final de la fase 5).
+
+- `tsc --noEmit`: ✔ sin errores (2026-12-11).
+- `telefonoCompleto`: 10 casos probados (AR con y sin 9, 0 y 15; ES; CO; RD).
+
+### Ajustes del 2026-12-12 (pedido de Bruno)
+
+- Lucas: "Leer más" al estilo de Pilar Sousa y retrato sticky (verificado a
+  1440 px y 375 px).
+- Cierre y pie fusionados, con aparición tipo cortina debajo de "Casos
+  reales" (verificado a 1440×900, 375×667 y 320×640). La barra fija pasó a
+  medir con scroll + rAF: con IntersectionObserver, un salto de scroll dejaba
+  la barra tapando el pie.
+- Titular del hero en dos líneas fijas, responsive (verificado a 320, 375 y
+  1280 px).
+
+## 11. Próximos pasos exactos
+
+1. Completar el QA visual (11 anchos) con `npm run dev` y corregir lo que surja.
+2. `npm run check` y `npm run smoke` en la máquina Windows. El entorno de
+   Claude no puede compilar: los binarios nativos de `node_modules` son de
+   Windows y no hay acceso a npm.
+3. Resolver `PENDIENTES-CLIENTE.md` (webhook, Pixel/Atribu/consentimiento y
+   fotos).
+4. Con el dominio y Vercel definidos, desplegar el preview y medir Lighthouse
+   y Core Web Vitals.

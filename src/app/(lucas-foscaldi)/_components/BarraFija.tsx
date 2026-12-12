@@ -1,0 +1,59 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { BARRA } from "../content";
+import { Cta } from "./Cta";
+
+/*
+  Barra con el CTA: abajo en móvil, arriba en escritorio. Aparece cuando el
+  hero ya quedó atrás y se esconde mientras haya un botón a la vista:
+
+  - [data-barra]: se esconde mientras el elemento está en pantalla (hero,
+    formulario).
+  - [data-barra="fin"]: marcador al final del contenido. Desde que entra en
+    pantalla (y también después, cuando ya quedó arriba) se está viendo el
+    cierre, que tiene su propio botón.
+*/
+export function BarraFija() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    /* Scroll + rAF en vez de IntersectionObserver: un salto de scroll (ancla,
+       tecla Fin) puede pasar por encima del marcador sin que el observer lo
+       note, y la barra quedaría tapando el pie. */
+    let pendiente = 0;
+    const calcular = () => {
+      pendiente = 0;
+      const alto = window.innerHeight;
+      let ocultar = false;
+      for (const el of document.querySelectorAll<HTMLElement>("[data-barra]")) {
+        const r = el.getBoundingClientRect();
+        const enPantalla = r.bottom > 0 && r.top < alto;
+        ocultar ||= el.dataset.barra === "fin" ? r.top < alto : enPantalla;
+      }
+      setVisible(!ocultar);
+    };
+    const programar = () => {
+      if (!pendiente) pendiente = requestAnimationFrame(calcular);
+    };
+    programar();
+    window.addEventListener("scroll", programar, { passive: true });
+    window.addEventListener("resize", programar);
+    return () => {
+      window.removeEventListener("scroll", programar);
+      window.removeEventListener("resize", programar);
+      cancelAnimationFrame(pendiente);
+    };
+  }, []);
+
+  return (
+    <div className="lf-barra" data-visible={visible} inert={!visible}>
+      <div className="mx-auto flex w-full max-w-[var(--lf-max)] items-center justify-between gap-6">
+        <p className="lf-barra__texto lf-label">
+          <span className="lf-live">{BARRA.texto}</span>
+        </p>
+        <Cta className="lf-cta--block lg:!w-auto" />
+      </div>
+    </div>
+  );
+}
