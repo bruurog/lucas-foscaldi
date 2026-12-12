@@ -35,7 +35,7 @@ export function Registro() {
 
             <Contador className="mt-10" />
 
-            <Horarios className="mt-8 !justify-start" />
+            <Horarios className="mt-8" />
           </div>
 
           <div id={ANCLAS.registro} className="order-1 lg:order-2 scroll-mt-6 lg:scroll-mt-24" data-barra>
